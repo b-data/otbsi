@@ -33,8 +33,10 @@ build:version-linux-amd64:
       --build-arg IMAGE
       --build-arg COMPILER_VERSION
       --build-arg OTB_VERSION
+      --build-arg MODULE_OTB_TEMPORAL_GAP_FILLING
       --build-arg USE_SYSTEM_BOOST
       --build-arg USE_SYSTEM_ITK
+      --build-arg USE_SYSTEM_LIBKML
       -t $CI_APP_REPO/$OTB_VERSION/$IMAGE-linux-amd64
       -f build.Dockerfile .
     - |
@@ -53,8 +55,10 @@ build:version-linux-arm64v8:
       --build-arg IMAGE
       --build-arg COMPILER_VERSION
       --build-arg OTB_VERSION
+      --build-arg MODULE_OTB_TEMPORAL_GAP_FILLING
       --build-arg USE_SYSTEM_BOOST
       --build-arg USE_SYSTEM_ITK
+      --build-arg USE_SYSTEM_LIBKML
       -t $CI_APP_REPO/$OTB_VERSION/$IMAGE-linux-arm64v8
       -f build.Dockerfile .
     - |
