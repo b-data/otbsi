@@ -15,7 +15,8 @@ if [ "${OTB_VERSION%%.*}" -ge "9" ]; then
     -DModule_S1TilingSupportApplications=ON \
     -DModule_SertitObject=ON \
     -DModule_otbGRM=ON \
-    -DModule_OTBTemporalGapFilling=ON \
+    -DModule_OTBTemporalGapFilling=${MODULE_OTB_TEMPORAL_GAP_FILLING} \
+    -DOTB_BUILD_Remote=${OTB_BUILD_REMOTE} \
     -DOTB_BUILD_FeaturesExtraction=${OTB_BUILD_FEATURES_EXTRACTION} \
     -DOTB_BUILD_Hyperspectral=${OTB_BUILD_HYPERSPECTRAL} \
     -DOTB_BUILD_Learning=${OTB_BUILD_LEARNING} \
@@ -141,13 +142,20 @@ if [ "${MODE}" = "install" ]; then
     ${PREFIX}/bin/otbQgisDescriptor GenericRegionMerging \
       ${PREFIX}/lib/otb/applications \
       ${PREFIX}/share/otb/description/
-    # OTBTemporalGapFilling
-    ${PREFIX}/bin/otbQgisDescriptor ImageTimeSeriesGapFilling \
-      ${PREFIX}/lib/otb/applications \
-      ${PREFIX}/share/otb/description/
+    if [ "${MODULE_OTB_TEMPORAL_GAP_FILLING}" = "ON" ]; then
+      # OTBTemporalGapFilling
+      ${PREFIX}/bin/otbQgisDescriptor ImageTimeSeriesGapFilling \
+        ${PREFIX}/lib/otb/applications \
+        ${PREFIX}/share/otb/description/
+    fi
   else
-    printf 'MultitempFilteringFilter\nMultitempFilteringOutcore\nAggregate\nObjectsRadiometricStatistics\nGenericRegionMerging\nImageTimeSeriesGapFilling\n' \
-      > /tmp/algos.txt
+    if [ "${MODULE_OTB_TEMPORAL_GAP_FILLING}" = "ON" ]; then
+      printf 'MultitempFilteringFilter\nMultitempFilteringOutcore\nAggregate\nObjectsRadiometricStatistics\nGenericRegionMerging\nImageTimeSeriesGapFilling\n' \
+        > /tmp/algos.txt
+    else
+      printf 'MultitempFilteringFilter\nMultitempFilteringOutcore\nAggregate\nObjectsRadiometricStatistics\nGenericRegionMerging\n' \
+        > /tmp/algos.txt
+    fi
     ${PREFIX}/bin/otbQgisDescriptor /tmp/algos.txt \
       ${PREFIX}/lib/otb/applications \
       ${PREFIX}/share/otb/description/
