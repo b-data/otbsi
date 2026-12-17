@@ -37,7 +37,6 @@ build:version-linux-amd64:
       --build-arg USE_SYSTEM_BOOST
       --build-arg USE_SYSTEM_ITK
       --build-arg USE_SYSTEM_LIBKML
-      --build-arg USE_SYSTEM_TINYXML
       -t $CI_APP_REPO/$OTB_VERSION/$IMAGE-linux-amd64
       -f build.Dockerfile .
     - |
@@ -60,7 +59,6 @@ build:version-linux-arm64v8:
       --build-arg USE_SYSTEM_BOOST
       --build-arg USE_SYSTEM_ITK
       --build-arg USE_SYSTEM_LIBKML
-      --build-arg USE_SYSTEM_TINYXML
       -t $CI_APP_REPO/$OTB_VERSION/$IMAGE-linux-arm64v8
       -f build.Dockerfile .
     - |
