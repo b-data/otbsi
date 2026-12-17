@@ -14,7 +14,11 @@ fi
 curl -sSL https://www.orfeo-toolbox.org/packages/archives/OTB/OTB-${OTB_VERSION}.tar.gz \
   -o /tmp/OTB-${OTB_VERSION}.tar.gz
 mkdir -p /tmp/OTB-${OTB_VERSION}
-tar xfz /tmp/OTB-${OTB_VERSION}.tar.gz --no-same-owner -C /tmp/OTB-${OTB_VERSION}
+if [[ "${OTB_VERSION%%.*}" -lt "10" ]]; then
+  tar xfz /tmp/OTB-${OTB_VERSION}.tar.gz --no-same-owner -C /tmp/OTB-${OTB_VERSION}
+else
+  tar xfz /tmp/OTB-${OTB_VERSION}.tar.gz --no-same-owner --strip-components=1 -C /tmp/OTB-${OTB_VERSION}
+fi
 
 . /etc/os-release
 # Install Swig 4.2.1 if OS is Debian 13 or Ubuntu 26.04
