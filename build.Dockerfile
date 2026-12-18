@@ -33,7 +33,9 @@ ARG USE_SYSTEM_BOOST=ON
 ## Use USE_SYSTEM_BOOST=OFF for Ubuntu 26.04
 ARG USE_SYSTEM_CURL=ON
 ARG USE_SYSTEM_EXPAT=ON
-ARG USE_SYSTEM_FFTW=ON
+ARG USE_SYSTEM_FFTW=OFF
+## Using USE_SYSTEM_FFTW=ON results in
+## OTB being subject to the GNU GPLv2 License
 ARG USE_SYSTEM_FREETYPE=ON
 ARG USE_SYSTEM_GDAL=ON
 ARG USE_SYSTEM_GEOS=ON
@@ -54,6 +56,7 @@ ARG USE_SYSTEM_MUPARSER=ON
 ARG USE_SYSTEM_MUPARSERX=ON
 ARG USE_SYSTEM_NETCDF=ON
 ARG USE_SYSTEM_OPENCV=ON
+ARG USE_SYSTEM_OPENMP=ON
 ARG USE_SYSTEM_OPENJPEG=ON
 ARG USE_SYSTEM_OPENSSL=ON
 ARG USE_SYSTEM_OPENTHREADS=ON
@@ -115,6 +118,7 @@ RUN if [ "$(uname -m)" = "x86_64" ]; then \
       libboost-filesystem-dev \
       libboost-graph-dev \
       libboost-program-options-dev \
+      libboost-serialization-dev \
       libboost-system-dev \
       libboost-thread-dev \
       libcurl4-gnutls-dev \
@@ -130,6 +134,7 @@ RUN if [ "$(uname -m)" = "x86_64" ]; then \
       libmuparserx-dev \
       libopencv-core-dev \
       libopencv-ml-dev \
+      libopenmpi-dev \
       libopenthreads-dev \
       libpng-dev \
       libqt5opengl5-dev \
