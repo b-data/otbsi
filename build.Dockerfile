@@ -157,6 +157,9 @@ RUN if [ "$(uname -m)" = "x86_64" ]; then \
     if $(echo $VERSION_CODENAME | grep -Eq "buster|bullseye|bookworm|focal|jammy"); then \
       apt-get -y install --no-install-recommends libinsighttoolkit4-dev; \
     fi; \
+    if $(echo $VERSION_CODENAME | grep -Eq "trixie|noble|resolute"); then \
+      apt-get -y install --no-install-recommends libinsighttoolkit5-dev; \
+    fi; \
     if $(echo $VERSION_CODENAME | grep -Eq "buster|bullseye|bookworm|focal|jammy|noble"); then \
       apt-get -y install --no-install-recommends swig; \
     fi; \

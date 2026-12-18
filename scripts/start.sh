@@ -27,8 +27,16 @@ if echo $VERSION_CODENAME | grep -Eq "trixie|resolute"; then
   install-swig.sh
 fi
 
-# Install ITK 4 if OS is Debian 13 or Ubuntu 24.04/26.04
-if echo $VERSION_CODENAME | grep -Eq "trixie|noble|resolute"; then
+# Use SuperBuild version of ITK if OTB version ≥ 10
+# and OS is (Debian 10/11/12 or Ubuntu 20.04/22.04)
+if [[ "${OTB_VERSION%%.*}" -ge "10" ]] \
+  && echo $VERSION_CODENAME | grep -Eq "buster|bullseye|bookworm|focal|jammy"; then \
+  install-itk.sh
+fi
+# Use SuperBuild version of ITK if OTB version < 10
+# and OS is (Debian 13 or Ubuntu 24.04/26.04)
+if [[ "${OTB_VERSION%%.*}" -lt "10" ]] \
+  && echo $VERSION_CODENAME | grep -Eq "trixie|noble|resolute"; then \
   install-itk.sh
 fi
 
