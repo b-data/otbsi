@@ -21,16 +21,20 @@ else
 fi
 
 . /etc/os-release
-# Install Swig 4.2.1 if OS is Debian 13 or Ubuntu 26.04
-# https://github.com/numpy/numpy/issues/27578
+
 if echo $VERSION_CODENAME | grep -Eq "trixie|resolute"; then
-  install-swig.sh
+  if [[ "${OTB_VERSION%%.*}" -ge "10" ]]; then
+    apt-get -y install --no-install-recommends swig
+  else
+    # Install Swig 4.2.1 if OS is (Debian 13 or Ubuntu 26.04)
+    # and OTB version < 10
+    # https://github.com/numpy/numpy/issues/27578
+    install-swig.sh
+  fi
 fi
 
 # Use SuperBuild version of ITK if OTB version ≥ 10
-# and OS is (Debian 10/11/12 or Ubuntu 20.04/22.04)
-if [[ "${OTB_VERSION%%.*}" -ge "10" ]] \
-  && echo $VERSION_CODENAME | grep -Eq "buster|bullseye|bookworm|focal|jammy"; then \
+if [[ "${OTB_VERSION%%.*}" -ge "10" ]]; then \
   install-itk.sh
 fi
 # Use SuperBuild version of ITK if OTB version < 10
